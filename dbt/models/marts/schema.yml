@@ -1,0 +1,20 @@
+version: 2
+models:
+  - name: mart_resources
+    description: One row per job resource, cleaned, with scope, states and music flag.
+    columns:
+      - name: link
+        data_tests: [not_null]
+      - name: resource
+        data_tests: [not_null]
+      - name: scope
+        data_tests:
+          - accepted_values: {arguments: {values: ['National', 'Multi-state', 'State']}}
+      - name: resource_type
+        data_tests:
+          - accepted_values: {arguments: {values: ['Job board', 'Association', 'Directory']}}
+  - name: int_resource_states
+    columns:
+      - name: state_name
+        description: Every coverage token must be a state (or Washington, DC) or a national label.
+        data_tests: [not_null]

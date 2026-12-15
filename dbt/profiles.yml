@@ -1,0 +1,7 @@
+tm_job_board:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "../data/tm_job_board.duckdb"
+      threads: 4

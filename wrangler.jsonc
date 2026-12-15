@@ -1,0 +1,14 @@
+// Cloudflare Workers (static assets) deploy config.
+// Used only if the project is set up as a Worker; a Pages project ignores this file.
+// Workers build settings: build command "cd app && npm ci && npm run build", deploy command "npx wrangler deploy".
+{
+  "name": "tm-job-board",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  // Empty block required for preview builds of pull requests (npx wrangler preview).
+  "previews": {},
+  "assets": {
+    "directory": "./app/dist",
+    "not_found_handling": "single-page-application"
+  }
+}
