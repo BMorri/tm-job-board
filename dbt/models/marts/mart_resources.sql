@@ -17,3 +17,4 @@ select
     ) as states
 from {{ ref('int_resources_clean') }} c
 where c.dup_rank = 1
+  and c.resource not in (select resource from {{ ref('source_exclusions') }})
