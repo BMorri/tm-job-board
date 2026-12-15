@@ -1,5 +1,7 @@
 # Context for Claude sessions
 
+- Live: https://tm-job-board.bobm-0f2.workers.dev (Cloudflare Worker, Git-connected; every push to main redeploys).
+
 Music Education Job Resources dashboard for Teach Music (Music for All), replacing the sunsetted TeachMusic Job Board
 page. Owner: Bob Morrison. Requested by Laura Bottei (Music for All), Dec 2026. Same stack and steps as
 bmorri/tm-mentoring-dashboard (public; read it for conventions).

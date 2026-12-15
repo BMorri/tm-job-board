@@ -1,0 +1,8 @@
+<iframe id="tm-jobs" src="https://tm-job-board.bobm-0f2.workers.dev/?embed=1" title="Music Education Job Resources"
+        style="width:100%;height:1400px;border:0" loading="lazy"></iframe>
+<script>
+  window.addEventListener("message", function (e) {
+    if (e.data && e.data.type === "tm-job-board:height")
+      document.getElementById("tm-jobs").style.height = e.data.height + "px";
+  });
+</script>

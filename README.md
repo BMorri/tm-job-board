@@ -61,10 +61,10 @@ Or as Pages: root directory `app`, build command `npm run build`, output `dist`.
 ## Embedding
 
 `?embed=1` trims the outer padding for iframes. `?state=Ohio` preselects a state (`?state=Washington%2C%20DC` for DC).
-`?music=0` starts with Music only off. Basic embed (replace the URL with the deployed one):
+`?music=0` starts with Music only off. Basic embed (also in `EMBED.html`):
 
 ```html
-<iframe id="tm-jobs" src="https://tm-job-board.<account>.workers.dev/?embed=1" title="Music Education Job Resources"
+<iframe id="tm-jobs" src="https://tm-job-board.bobm-0f2.workers.dev/?embed=1" title="Music Education Job Resources"
         style="width:100%;height:1400px;border:0" loading="lazy"></iframe>
 <script>
   window.addEventListener("message", function (e) {
