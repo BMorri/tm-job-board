@@ -1,0 +1,13 @@
+data/raw/
+data/staged/
+*.duckdb
+*.duckdb.wal
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+.venv/
+__pycache__/
+node_modules/
+dbt/.user.yml
+app/dist/
+app/node_modules/
