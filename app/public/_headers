@@ -1,0 +1,5 @@
+/*
+  Content-Security-Policy: frame-ancestors *
+  X-Content-Type-Options: nosniff
+/data/*
+  Access-Control-Allow-Origin: *

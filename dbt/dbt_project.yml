@@ -1,0 +1,20 @@
+name: tm_job_board
+version: "0.1.0"
+config-version: 2
+profile: tm_job_board
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+vars:
+  staged_dir: "../data/staged"
+models:
+  tm_job_board:
+    staging: {+materialized: view}
+    intermediate: {+materialized: table}
+    marts: {+materialized: table}
+flags:
+  send_anonymous_usage_stats: false
+seeds:
+  tm_job_board:
+    us_states:
+      +column_types: {state_name: varchar, abbr: varchar, fips: varchar}
