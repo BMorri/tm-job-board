@@ -45,6 +45,7 @@ The Music tab is read only to flag music resources.
   points it to wsmamusic.org (the Wisconsin School Music Association family, which includes WMEA).
 - Three duplicates removed (same link and coverage, first row kept): EDJOIN ("Primarily California" copy of EdJoin),
   NYSUT Regional Job Search, and Texas Education Service Centers. 105 rows -> 102 resources.
+- TeachMusic Job Board removed (`seeds/source_exclusions.csv`): it is being sunsetted and this dashboard replaces it. 101 resources shown.
 - The note "Association website; job board not confirmed" is replaced by the card's "check the site" line.
 
 With **Music only** on, 22 states and DC have no music-specific resource yet; those states show their general teaching
