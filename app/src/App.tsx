@@ -14,7 +14,7 @@ const byTypeThenName = (a: Resource, b: Resource) => TYPE_ORDER[a.resource_type]
 
 function readParams() {
   const p = new URLSearchParams(location.search);
-  return { state: p.get("state")?.trim() ?? ALL, musicOnly: p.get("music") !== "0" };
+  return { state: p.get("state")?.trim() ?? ALL, musicOnly: p.get("music") === "1" };
 }
 
 /** Teach Music job resources: pick a state on the map (or from the list) to see its job boards, plus national ones. */
@@ -28,11 +28,11 @@ export default function App() {
     startHeightReporting();
   }, []);
 
-  // Keep the URL in step so a view can be linked or embedded (?state=Ohio, ?music=0).
+  // Keep the URL in step so a view can be linked or embedded (?state=Ohio, ?music=1).
   useEffect(() => {
     const url = new URL(location.href);
     if (state) url.searchParams.set("state", state); else url.searchParams.delete("state");
-    if (musicOnly) url.searchParams.delete("music"); else url.searchParams.set("music", "0");
+    if (musicOnly) url.searchParams.set("music", "1"); else url.searchParams.delete("music");
     history.replaceState(null, "", url);
   }, [state, musicOnly]);
 
@@ -71,7 +71,7 @@ export default function App() {
 
       <h1>Music Education Job Resources</h1>
       <p className="intro">
-        Click your state on the map, or choose it from the list, to see job boards and associations for teachers there.
+        Click a state on the map, or choose it from the list, to see education job boards specific to that state.
         Choose All States for national job boards that cover every state.
       </p>
 
@@ -122,10 +122,16 @@ export default function App() {
         )}
         <Group title={state === ALL ? "All States: national resources" : "National resources (open to every state)"} items={national} />
 
-        {musicOnly && resources && (
+        {resources && !musicOnly && (
+          <p className="more-hint">
+            Looking for music education specific job boards only?{" "}
+            <button className="link-like" onClick={() => setMusicOnly(true)}>Turn on music only</button>
+          </p>
+        )}
+        {resources && musicOnly && (
           <p className="more-hint">
             Looking for general teaching job boards too?{" "}
-            <button className="link-like" onClick={() => setMusicOnly(false)}>Turn off Music only</button>
+            <button className="link-like" onClick={() => setMusicOnly(false)}>Turn off music only</button>
           </p>
         )}
       </div>
